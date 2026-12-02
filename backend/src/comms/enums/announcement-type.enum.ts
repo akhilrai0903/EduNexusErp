@@ -1,0 +1,17 @@
+export enum AnnouncementType {
+  GENERAL = 'general',
+  ACADEMIC = 'academic',
+  EXAMINATION = 'examination',
+  HOLIDAY = 'holiday',
+  EVENT = 'event',
+  EMERGENCY = 'emergency',
+  MAINTENANCE = 'maintenance',
+  FEE_REMINDER = 'fee_reminder',
+  TRANSPORT = 'transport',
+  HOSTEL = 'hostel',
+  LIBRARY = 'library',
+  SPORTS = 'sports',
+  CULTURAL = 'cultural',
+  PARENT_MEETING = 'parent_meeting',
+  STAFF = 'staff',
+}
