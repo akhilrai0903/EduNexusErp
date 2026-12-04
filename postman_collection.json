@@ -1,0 +1,679 @@
+{
+  "info": {
+    "name": "School Suite - Tenancy Module",
+    "description": "Complete API collection for the Tenancy Module",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000",
+      "type": "string"
+    },
+    {
+      "key": "token",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "tenantId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "schoolId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "subscriptionId",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register Super Admin",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"superadmin@schoolsuite.com\",\n  \"password\": \"Admin123!\",\n  \"role\": \"super_admin\",\n  \"tenantId\": \"00000000-0000-0000-0000-000000000000\",\n  \"schoolId\": \"00000000-0000-0000-0000-000000000000\",\n  \"firstName\": \"Super\",\n  \"lastName\": \"Admin\",\n  \"phoneNumber\": \"+1234567890\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/register",
+              "host": ["{{baseUrl}}"],
+              "path": ["auth", "register"]
+            }
+          }
+        },
+        {
+          "name": "Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const response = pm.response.json();",
+                  "pm.collectionVariables.set(\"token\", response.accessToken);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"superadmin@schoolsuite.com\",\n  \"password\": \"Admin123!\",\n  \"tenantId\": \"00000000-0000-0000-0000-000000000000\",\n  \"schoolId\": \"00000000-0000-0000-0000-000000000000\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": ["{{baseUrl}}"],
+              "path": ["auth", "login"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Tenants",
+      "item": [
+        {
+          "name": "Create Tenant",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const response = pm.response.json();",
+                  "pm.collectionVariables.set(\"tenantId\", response.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Greenwood Education Network\",\n  \"subdomain\": \"greenwood\",\n  \"domain\": \"greenwood-edu.com\",\n  \"contactEmail\": \"admin@greenwood-edu.com\",\n  \"contactPhone\": \"+1234567890\",\n  \"isTrialActive\": true,\n  \"settings\": {\n    \"timezone\": \"America/New_York\",\n    \"dateFormat\": \"MM/DD/YYYY\",\n    \"currency\": \"USD\",\n    \"language\": \"en\"\n  },\n  \"branding\": {\n    \"primaryColor\": \"#059669\",\n    \"secondaryColor\": \"#3B82F6\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/tenancy/tenants",
+              "host": ["{{baseUrl}}"],
+              "path": ["tenancy", "tenants"]
+            }
+          }
+        },
+        {
+          "name": "Get All Tenants",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/tenancy/tenants",
+              "host": ["{{baseUrl}}"],
+              "path": ["tenancy", "tenants"]
+            }
+          }
+        },
+        {
+          "name": "Get Tenant by ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/tenancy/tenants/{{tenantId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["tenancy", "tenants", "{{tenantId}}"]
+            }
+          }
+        },
+        {
+          "name": "Get Tenant by Subdomain",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/tenancy/tenants/subdomain/greenwood",
+              "host": ["{{baseUrl}}"],
+              "path": ["tenancy", "tenants", "subdomain", "greenwood"]
+            }
+          }
+        },
+        {
+          "name": "Update Tenant",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"contactPhone\": \"+1987654321\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/tenancy/tenants/{{tenantId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["tenancy", "tenants", "{{tenantId}}"]
+            }
+          }
+        },
+        {
+          "name": "Get Tenant Statistics",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/tenancy/tenants/{{tenantId}}/statistics",
+              "host": ["{{baseUrl}}"],
+              "path": ["tenancy", "tenants", "{{tenantId}}", "statistics"]
+            }
+          }
+        },
+        {
+          "name": "Toggle Tenant Status",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"isActive\": false\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/tenancy/tenants/{{tenantId}}/status",
+              "host": ["{{baseUrl}}"],
+              "path": ["tenancy", "tenants", "{{tenantId}}", "status"]
+            }
+          }
+        },
+        {
+          "name": "Search Tenants",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/tenancy/tenants?search=Greenwood&isActive=true",
+              "host": ["{{baseUrl}}"],
+              "path": ["tenancy", "tenants"],
+              "query": [
+                {
+                  "key": "search",
+                  "value": "Greenwood"
+                },
+                {
+                  "key": "isActive",
+                  "value": "true"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Schools",
+      "item": [
+        {
+          "name": "Create School",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const response = pm.response.json();",
+                  "pm.collectionVariables.set(\"schoolId\", response.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tenantId\": \"{{tenantId}}\",\n  \"name\": \"Greenwood Elementary School\",\n  \"shortName\": \"GES\",\n  \"motto\": \"Growing Minds, Building Futures\",\n  \"address\": \"456 Oak Avenue\",\n  \"city\": \"Springfield\",\n  \"state\": \"NY\",\n  \"country\": \"USA\",\n  \"postalCode\": \"12345\",\n  \"phone\": \"+1234567891\",\n  \"email\": \"elementary@greenwood-edu.com\",\n  \"principalName\": \"Dr. Sarah Johnson\",\n  \"principalEmail\": \"sarah.johnson@greenwood-edu.com\",\n  \"principalPhone\": \"+1234567892\",\n  \"establishedDate\": \"1995-08-01\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/tenancy/schools",
+              "host": ["{{baseUrl}}"],
+              "path": ["tenancy", "schools"]
+            }
+          }
+        },
+        {
+          "name": "Get All Schools",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/tenancy/schools",
+              "host": ["{{baseUrl}}"],
+              "path": ["tenancy", "schools"]
+            }
+          }
+        },
+        {
+          "name": "Get School by ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/tenancy/schools/{{schoolId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["tenancy", "schools", "{{schoolId}}"]
+            }
+          }
+        },
+        {
+          "name": "Get Schools by Tenant",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/tenancy/tenants/{{tenantId}}/schools",
+              "host": ["{{baseUrl}}"],
+              "path": ["tenancy", "tenants", "{{tenantId}}", "schools"]
+            }
+          }
+        },
+        {
+          "name": "Update School",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"phone\": \"+1999999999\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/tenancy/schools/{{schoolId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["tenancy", "schools", "{{schoolId}}"]
+            }
+          }
+        },
+        {
+          "name": "Toggle School Status",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"isActive\": true\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/tenancy/schools/{{schoolId}}/status",
+              "host": ["{{baseUrl}}"],
+              "path": ["tenancy", "schools", "{{schoolId}}", "status"]
+            }
+          }
+        },
+        {
+          "name": "Filter Schools",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/tenancy/schools?tenantId={{tenantId}}&isActive=true&search=Elementary",
+              "host": ["{{baseUrl}}"],
+              "path": ["tenancy", "schools"],
+              "query": [
+                {
+                  "key": "tenantId",
+                  "value": "{{tenantId}}"
+                },
+                {
+                  "key": "isActive",
+                  "value": "true"
+                },
+                {
+                  "key": "search",
+                  "value": "Elementary"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Subscriptions",
+      "item": [
+        {
+          "name": "Create Subscription",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const response = pm.response.json();",
+                  "pm.collectionVariables.set(\"subscriptionId\", response.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tenantId\": \"{{tenantId}}\",\n  \"plan\": \"standard\",\n  \"startDate\": \"2025-10-12\",\n  \"endDate\": \"2026-10-12\",\n  \"amount\": 4999.99,\n  \"paymentMethod\": \"credit_card\",\n  \"transactionId\": \"txn_123456789\",\n  \"billingInfo\": {\n    \"billingCycle\": \"annual\",\n    \"autoRenew\": true,\n    \"paymentGateway\": \"stripe\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/tenancy/subscriptions",
+              "host": ["{{baseUrl}}"],
+              "path": ["tenancy", "subscriptions"]
+            }
+          }
+        },
+        {
+          "name": "Get All Subscriptions",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/tenancy/subscriptions",
+              "host": ["{{baseUrl}}"],
+              "path": ["tenancy", "subscriptions"]
+            }
+          }
+        },
+        {
+          "name": "Get Subscription by ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/tenancy/subscriptions/{{subscriptionId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["tenancy", "subscriptions", "{{subscriptionId}}"]
+            }
+          }
+        },
+        {
+          "name": "Get Active Subscription by Tenant",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/tenancy/tenants/{{tenantId}}/subscription/active",
+              "host": ["{{baseUrl}}"],
+              "path": ["tenancy", "tenants", "{{tenantId}}", "subscription", "active"]
+            }
+          }
+        },
+        {
+          "name": "Update Subscription",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"amount\": 5499.99\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/tenancy/subscriptions/{{subscriptionId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["tenancy", "subscriptions", "{{subscriptionId}}"]
+            }
+          }
+        },
+        {
+          "name": "Cancel Subscription",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/tenancy/subscriptions/{{subscriptionId}}/cancel",
+              "host": ["{{baseUrl}}"],
+              "path": ["tenancy", "subscriptions", "{{subscriptionId}}", "cancel"]
+            }
+          }
+        },
+        {
+          "name": "Renew Subscription",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"endDate\": \"2027-10-12\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/tenancy/subscriptions/{{subscriptionId}}/renew",
+              "host": ["{{baseUrl}}"],
+              "path": ["tenancy", "subscriptions", "{{subscriptionId}}", "renew"]
+            }
+          }
+        },
+        {
+          "name": "Check Subscription Status",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/tenancy/tenants/{{tenantId}}/subscription/status",
+              "host": ["{{baseUrl}}"],
+              "path": ["tenancy", "tenants", "{{tenantId}}", "subscription", "status"]
+            }
+          }
+        },
+        {
+          "name": "Get Subscription Limits",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/tenancy/tenants/{{tenantId}}/subscription/limits",
+              "host": ["{{baseUrl}}"],
+              "path": ["tenancy", "tenants", "{{tenantId}}", "subscription", "limits"]
+            }
+          }
+        },
+        {
+          "name": "Filter Subscriptions",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/tenancy/subscriptions?tenantId={{tenantId}}&status=active&plan=standard",
+              "host": ["{{baseUrl}}"],
+              "path": ["tenancy", "subscriptions"],
+              "query": [
+                {
+                  "key": "tenantId",
+                  "value": "{{tenantId}}"
+                },
+                {
+                  "key": "status",
+                  "value": "active"
+                },
+                {
+                  "key": "plan",
+                  "value": "standard"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
+
+
